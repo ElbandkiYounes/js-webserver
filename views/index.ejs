@@ -1,0 +1,49 @@
+<%- include('partials/header', { title: 'Personnages' }) %>
+    <section class="cards">
+      <% for (const character of characters) { %>
+        <article class="card">
+          <img src="<%= pictureUrl(character) %>" alt="<%= character.name %>">
+          <div class="card-body">
+            <h2><a href="/characters/<%= encodeURIComponent(character.id) %>"><%= character.name %></a></h2>
+            <%- include('partials/badge', { character }) %>
+            <ul class="stats">
+              <% for (const field of percentageFields) { %>
+                <li><%= labels[field] %> <span class="bar" style="--value: <%= Number(character[field]) || 0 %>"></span> <b><%= character[field] %></b></li>
+              <% } %>
+            </ul>
+            <div class="card-actions">
+              <a class="button" href="/characters/<%= encodeURIComponent(character.id) %>/edit">Modifier</a>
+              <form action="/characters/<%= encodeURIComponent(character.id) %>" method="post" data-confirm="Supprimer <%= character.name %> ?">
+                <input type="hidden" name="_method" value="delete">
+                <button class="danger" type="submit">Supprimer</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      <% } %>
+    </section>
+    <% if (characters.length === 0) { %>
+      <img src="/assets/placeholder.svg" alt="" width="160" height="160">
+      <p class="muted">Aucun personnage pour le moment.</p>
+      <a class="button" href="/characters/new">Ajouter un personnage</a>
+    <% } %>
+
+    <div class="panels">
+      <section class="panel">
+        <h2>Règles</h2>
+        <p class="muted">Une équipe valide compte 20 personnages et 4800 points.</p>
+        <form action="/check_rules" method="post">
+          <button type="submit">Vérifier les règles</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Combat</h2>
+        <form action="/fight" method="post">
+          <label>Adresse du serveur adverse
+            <input name="opponent_server_base_url" type="url" placeholder="http://localhost:8080" required>
+          </label>
+          <button type="submit">Combattre</button>
+        </form>
+      </section>
+    </div>
+<%- include('partials/footer') %>

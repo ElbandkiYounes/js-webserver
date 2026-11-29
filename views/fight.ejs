@@ -1,0 +1,10 @@
+<%- include('partials/header', { title: 'Combat' }) %>
+    <section class="panel narrow">
+      <div class="versus">
+        <p><%= teamName %> : <span class="score"><%= localScore %></span></p>
+        <strong>VS</strong>
+        <p><%= opponentTeam %> : <span class="score"><%= opponentScore %></span></p>
+      </div>
+      <p class="winner"><strong><%= winner ? `Vainqueur : ${winner}` : 'Égalité' %></strong></p>
+    </section>
+<%- include('partials/footer') %>

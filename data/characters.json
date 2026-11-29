@@ -1,0 +1,50 @@
+[
+  {
+    "parent_subs": [
+      "55"
+    ],
+    "sibling_subs": [
+      "uyu"
+    ],
+    "love_subs": [
+      "uij"
+    ],
+    "hate_subs": [
+      "ij"
+    ],
+    "tutelary_deity_subs": [
+      "ij"
+    ],
+    "sub": "ll",
+    "name": "llll",
+    "family_name": "ll",
+    "given_name": "ll",
+    "strength": 2,
+    "beauty": 5,
+    "politics": 55,
+    "vitality": 4,
+    "kind": "deity",
+    "id": "e2abc2cb-a072-40f2-be98-17264719d836",
+    "updated_at": "2026-11-23T23:28:23.240Z",
+    "picture_id": "0cb8069c-e7b6-4a17-bb68-e5eacea9b086"
+  },
+  {
+    "id": "8ce27795-b56d-417c-aa90-1f45e53324b9",
+    "parent_subs": [],
+    "sibling_subs": [],
+    "love_subs": [],
+    "hate_subs": [],
+    "tutelary_deity_subs": [],
+    "sub": "xx",
+    "name": "xx",
+    "family_name": "xx",
+    "given_name": "xx",
+    "strength": 10,
+    "beauty": 10,
+    "politics": 10,
+    "vitality": 10,
+    "kind": "human",
+    "updated_at": "2026-11-23T23:28:04.021Z",
+    "picture_id": "532f4aff-cacd-4862-9945-ea25324640c9"
+  }
+]

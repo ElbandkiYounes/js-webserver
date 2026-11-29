@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> - <%= teamName %></title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/bundle.css">
+  <script src="/assets/bundle.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="team" href="/"><strong><%= teamName %></strong></a>
+    <nav>
+      <a href="/">Personnages</a>
+      <a href="/characters/new">Ajouter</a>
+      <a href="/info">Infos</a>
+    </nav>
+  </header>
+  <main>
+    <h1><%= title %></h1>

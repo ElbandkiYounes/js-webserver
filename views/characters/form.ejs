@@ -1,0 +1,40 @@
+<%- include('../partials/header', { title: id ? 'Modifier un personnage' : 'Ajouter un personnage' }) %>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <form class="panel" action="/characters<%= id ? `/${encodeURIComponent(id)}` : '' %>" method="post" enctype="multipart/form-data">
+      <% if (id) { %><input type="hidden" name="_method" value="put"><% } %>
+      <h2>Identité</h2>
+      <div class="fields">
+        <% for (const field of textFields) { %>
+          <label><%= labels[field] %> <input name="<%= field %>" value="<%= character[field] ?? '' %>" required></label>
+        <% } %>
+        <label><%= labels.kind %>
+          <select name="kind">
+            <option value="human">Humain</option>
+            <option value="deity" <%= isDeity(character) ? 'selected' : '' %>>Divinité</option>
+          </select>
+        </label>
+      </div>
+      <h2>Photo</h2>
+      <% if (character.picture_id || character.picture) { %>
+        <img class="current-picture" src="<%= pictureUrl(character) %>" alt="Photo actuelle">
+      <% } %>
+      <label><%= id ? 'Nouvelle photo (laisser vide pour garder la photo actuelle)' : 'Photo (facultatif)' %>
+        <input name="picture" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif">
+      </label>
+      <p class="muted">PNG, JPEG, GIF, WebP ou AVIF, 10 Mo maximum.</p>
+      <h2>Caractéristiques</h2>
+      <div class="fields">
+        <% for (const field of percentageFields) { %>
+          <label><%= labels[field] %> <input name="<%= field %>" type="number" min="0" max="100" step="any" value="<%= character[field] ?? '' %>" required data-stat></label>
+        <% } %>
+      </div>
+      <h2>Relations</h2>
+      <p class="muted">Écrivez les identifiants des personnages, séparés par des virgules. Ces champs sont facultatifs.</p>
+      <div class="fields">
+        <% for (const field of arrayFields) { %>
+          <label><%= labels[field] %> <input name="<%= field %>" value="<%= [character[field] ?? []].flat().join(', ') %>"></label>
+        <% } %>
+      </div>
+      <button type="submit">Enregistrer</button>
+    </form>
+<%- include('../partials/footer') %>

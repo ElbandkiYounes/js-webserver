@@ -1,0 +1,42 @@
+<%- include('../partials/header', { title: character.name }) %>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <div class="profile">
+      <img class="portrait" src="<%= pictureUrl(character) %>" alt="<%= character.name %>">
+      <section class="panel">
+        <h2>Identité</h2>
+        <dl>
+          <dt><%= labels.sub %></dt><dd><%= character.sub %></dd>
+          <dt><%= labels.family_name %></dt><dd><%= character.family_name %></dd>
+          <dt><%= labels.given_name %></dt><dd><%= character.given_name %></dd>
+          <dt><%= labels.kind %></dt><dd><%- include('../partials/badge', { character }) %></dd>
+          <% for (const field of arrayFields) { %>
+            <dt><%= labels[field] %></dt><dd><%= [character[field] ?? []].flat().join(', ') || '-' %></dd>
+          <% } %>
+          <dt><%= labels.updated_at %></dt><dd><%= Date.parse(character.updated_at) ? new Date(character.updated_at).toLocaleString('fr-FR') : character.updated_at %></dd>
+        </dl>
+      </section>
+    </div>
+
+    <div class="panels">
+      <section class="panel">
+        <h2>Caractéristiques</h2>
+        <form action="/characters/<%= encodeURIComponent(character.id) %>" method="post">
+          <input type="hidden" name="_method" value="patch">
+          <div class="fields">
+            <% for (const field of percentageFields) { %>
+              <label><%= labels[field] %> <input name="<%= field %>" type="number" min="0" max="<%= isDeity(character) ? 100 : 60 %>" step="any" value="<%= character[field] %>" required></label>
+            <% } %>
+          </div>
+          <button type="submit">Mettre à jour</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="actions">
+      <a class="button" href="/characters/<%= encodeURIComponent(character.id) %>/edit">Modifier toutes les informations</a>
+      <form action="/characters/<%= encodeURIComponent(character.id) %>" method="post" data-confirm="Supprimer <%= character.name %> ?">
+        <input type="hidden" name="_method" value="delete">
+        <button class="danger" type="submit">Supprimer</button>
+      </form>
+    </div>
+<%- include('../partials/footer') %>

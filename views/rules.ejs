@@ -1,0 +1,9 @@
+<%- include('partials/header', { title: 'Règles' }) %>
+    <section class="narrow">
+      <p class="<%= valid ? 'success' : 'error' %>"><%= valid ? 'Équipe valide' : 'Équipe non valide' %></p>
+      <dl class="panel">
+        <dt>Personnages</dt><dd><%= count %> / 20</dd>
+        <dt>Total des points</dt><dd><%= sum %> / 4800</dd>
+      </dl>
+    </section>
+<%- include('partials/footer') %>
